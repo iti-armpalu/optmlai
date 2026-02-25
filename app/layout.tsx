@@ -1,10 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
-// import { Toaster } from "sonner"
 import "./globals.css"
-import Header from "@/components/header"
+
 import Footer from "@/components/footer/footer"
+import Navbar from "@/components/navbar/nav-bar"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -22,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
        <body className={inter.className} >
-        <Header />
+       <Navbar />
         {children}
         {/* <Toaster position="top-right" /> */}
         <Footer />

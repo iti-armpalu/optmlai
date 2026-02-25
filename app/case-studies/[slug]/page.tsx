@@ -1,427 +1,251 @@
-import { notFound } from "next/navigation"
-import Link from "next/link"
-import Image from "next/image"
-import {
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Calendar,
-  Check,
-  Eye,
-  Zap,
-  CheckCircle,
-  TrendingUp,
-  Clock,
-  BookKey,
-  type LucideIcon
-} from "lucide-react"
+'use client'
 
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
-import { Badge } from "@/components/ui/badge"
-import { caseStudies, getCaseStudyBySlug, getOtherCaseStudies } from "../_data"
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowLeft, Lightbulb, AlertTriangle, CheckCircle2, Target, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useParams } from "next/navigation";
+import { caseStudies, getCaseStudyBySlug } from "../_data";
+import Link from "next/link";
 
-// const iconMap = {
-//   Building2,
-//   Package,
-//   Store,
-//   CreditCard,
-//   Eye,
-// }
 
-const getIcon = (iconName: string) => {
-  const icons: Record<string, LucideIcon> = {
-    Building2,
-    Clock,
-    Eye,
-    Zap,
-    TrendingUp,
-    BookKey
-  }
-  return icons[iconName] || Building2
-}
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5 },
+};
 
-export function generateStaticParams() {
-  return caseStudies.map((study) => ({
-    slug: study.slug,
-  }))
-}
-
-export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
-  const study = getCaseStudyBySlug(slug)
+const CaseStudyDetail = () => {
+  const { slug } = useParams<{ slug: string }>();
+  const study = getCaseStudyBySlug(slug || "");
 
   if (!study) {
-    notFound()
+    return (
+      <div className="min-h-screen bg-background">
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-foreground mb-4">Case study not found</h1>
+            <Button asChild>
+              <Link href="/case-studies">
+                <ArrowLeft size={16} /> Back to Case Studies
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
-  const otherStudies = getOtherCaseStudies(slug)
-
+  const otherStudies = caseStudies.filter((cs) => cs.slug !== study.slug);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="min-h-screen bg-background">
 
-      <main className="flex-1">
-
-        {/* Breadcrumb */}
-        <section className="w-full py-6">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
+      {/* 1. HERO */}
+      <section className="pt-28 pb-16 md:pt-36 md:pb-20">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
             <Link
               href="/case-studies"
-              className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
             >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Back to Case Studies
+              <ArrowLeft size={14} /> All Case Studies
             </Link>
-          </div>
-        </section>
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-foreground mb-6">
+              {study.hero.title}{" "}
+              <span className="text-gradient">{study.hero.highlightWord}</span>
+            </h1>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-3xl leading-relaxed">
+              {study.hero.subtitle}
+            </p>
+          </motion.div>
+        </div>
+      </section>
 
-        {/* Hero Section */}
-        <section className={`w-full py-12 md:py-24 lg:py-32 bg-gradient-to-br`}>
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
-              <div className="flex flex-col justify-center space-y-6">
-                <div className="space-y-4">
-                  <Badge variant="secondary" className={`w-fit`}>
-                    {study.industry}
-                  </Badge>
-                  <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl xl:text-6xl/none">
-                    {study.title}
+      {/* 2. RESULTS — visually dominant */}
+      <section className="py-16 md:py-20 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
+            <h2 className="text-xs font-semibold text-primary uppercase tracking-widest mb-10">
+              Results
+            </h2>
+            <div className="grid sm:grid-cols-3 gap-6 mb-8">
+              {study.results.metrics.map((m, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="rounded-lg border border-primary/20 bg-primary/[0.03] p-6 text-center"
+                >
+                  <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{m.value}</div>
+                  <div className="text-sm text-muted-foreground">{m.label}</div>
+                </motion.div>
+              ))}
+            </div>
+            <p className="text-muted-foreground text-sm">{study.results.summary}</p>
+          </motion.div>
+        </div>
+      </section>
 
-                  </h1>
-                  <p className="max-w-[600px] text-muted-foreground md:text-xl">
-                    {study.descriptionLong}
-                  </p>
-                </div>
+      {/* 3. THE PROBLEM */}
+      <section className="py-16 md:py-20 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
+            <div className="flex items-center gap-2 mb-6">
+              <AlertTriangle size={16} className="text-destructive" />
+              <h2 className="text-xs font-semibold text-destructive uppercase tracking-widest">
+                The Problem
+              </h2>
+            </div>
+            <p className="text-foreground text-lg mb-6 leading-relaxed">
+              {study.problem.intro}
+            </p>
+            <ul className="space-y-3 mb-6">
+              {study.problem.issues.map((issue, i) => (
+                <li key={i} className="flex items-start gap-3 text-muted-foreground">
+                  <span className="w-1.5 h-1.5 rounded-full bg-destructive mt-2 shrink-0" />
+                  {issue}
+                </li>
+              ))}
+            </ul>
+            <div className="rounded-md border border-destructive/20 bg-destructive/[0.03] p-4">
+              <p className="text-sm text-foreground font-medium">{study.problem.result}</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
 
-                {/* Key Metrics */}
-                {/* <div className="grid grid-cols-2 gap-4">
-                  {caseStudy.metrics.slice(0, 4).map((metric, index) => (
-                    <Card key={index}>
-                      <CardContent className="pt-6">
-                        <div className={`text-2xl font-bold ${colors.metric} mb-1`}>{metric.value}</div>
-                        <div className="text-sm text-muted-foreground">{metric.label}</div>
-                      </CardContent>
-                    </Card>
+      {/* 4. THE APPROACH */}
+      <section className="py-16 md:py-20 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
+            <div className="flex items-center gap-2 mb-10">
+              <h2 className="text-xs font-semibold text-primary uppercase tracking-widest">
+                The Approach
+              </h2>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {study.approach.steps.map((step, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="relative"
+                >
+                  <div className="text-3xl font-bold text-primary/15 mb-2">{i + 1}</div>
+                  <h3 className="text-sm font-semibold text-foreground mb-1.5">{step.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{step.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 5. WHAT CHANGED */}
+      <section className="py-16 md:py-20 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
+            <div className="flex items-center gap-2 mb-10">
+              <h2 className="text-xs font-semibold text-primary uppercase tracking-widest">
+                What Changed
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-6">
+              {/* Before */}
+              <div className="rounded-lg border border-border bg-card p-6">
+                <h3 className="text-xs font-semibold text-destructive uppercase tracking-wider mb-4">
+                  Before
+                </h3>
+                <ul className="space-y-3">
+                  {study.whatChanged.before.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <span className="w-1.5 h-1.5 rounded-full bg-destructive mt-1.5 shrink-0" />
+                      {item}
+                    </li>
                   ))}
-                </div> */}
+                </ul>
               </div>
+              {/* After */}
+              <div className="rounded-lg border border-primary/20 bg-primary/[0.02] p-6">
+                <h3 className="text-xs font-semibold text-primary uppercase tracking-wider mb-4">
+                  After
+                </h3>
+                <ul className="space-y-3">
+                  {study.whatChanged.after.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="text-sm text-muted-foreground mt-6">{study.whatChanged.summary}</p>
+          </motion.div>
+        </div>
+      </section>
 
-              {study.image && (
-                <div className="flex items-center justify-center">
-                  <div className="relative">
-                    <Image
-                      src={study.image.src || "/placeholder.svg"}
-                      alt={study.image.alt}
-                      width={600}
-                      height={400}
-                      className="mx-auto aspect-video overflow-hidden rounded-xl object-cover shadow-2xl"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent rounded-xl" />
-                  </div>
-                </div>
+      {/* 6. KEY INSIGHTS */}
+      <section className="py-16 md:py-20 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+          <motion.div {...fadeUp}>
+            <div className="flex items-center gap-2 mb-10">
+              <h2 className="text-xs font-semibold text-primary uppercase tracking-widest">
+                Key Insights
+              </h2>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-6">
+              {study.insights.map((insight, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="rounded-lg border border-border bg-card p-5"
+                >
+                  <h3 className="text-sm font-semibold text-foreground mb-1.5">{insight.title}</h3>
+                  <p className="text-sm text-muted-foreground">{insight.description}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 7. CTA */}
+      <section className="py-20 md:py-28 border-t border-border/50">
+        <div className="container mx-auto px-4 md:px-6 max-w-3xl text-center">
+          <motion.div {...fadeUp}>
+            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+              See how optml predicts creative performance{" "}
+              <span className="text-gradient">before launch</span>
+            </h2>
+            <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
+              optml analyzes visual attention, context fit, and cognitive clarity to show what to fix before you spend budget.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button variant="hero" size="lg" className="text-base px-8 py-6" asChild>
+                <a href="#install">Try optml free</a>
+              </Button>
+              {otherStudies.length > 0 && (
+                <Button variant="hero-secondary" size="lg" className="text-base px-8 py-6" asChild>
+                  <Link href={`/case-studies/${otherStudies[0].slug}`}>
+                    View another case study <ArrowRight size={16} />
+                  </Link>
+                </Button>
               )}
             </div>
-          </div>
-        </section>
-
-                {/* Results */}
-                <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/50">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="text-center mb-12">
-              <Badge variant="green" className={"w-fit mb-4"}>
-                The Results
-              </Badge>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl mb-4">{study.results.title}</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">{study.results.description}</p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 mb-12">
-              {study.results.metrics.map((metric, index) => (
-                <Card key={index} className="text-center">
-                  <CardContent className="pt-6">
-                    <div className={`text-4xl font-bold text-green-500 mb-2`}>{metric.value}</div>
-                    <div className="text-sm text-muted-foreground mb-2">{metric.label}</div>
-                    <div className={`text-xs text-green-500`}>{metric.change}</div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-          </div>
-        </section>
-
-        {/* Company Profile & Timeline Section */}
-        <section className="w-full py-12 md:py-16 border-b bg-muted/30">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="grid gap-6 md:grid-cols-2 lg:gap-12">
-              {/* Company Profile */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Building2 className="w-5 h-5" />
-                    Company Profile
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <h4 className="font-semibold">{study.companyProfile.name}</h4>
-                    <p className="text-sm text-muted-foreground">{study.companyProfile.subtitle}</p>
-                  </div>
-                  <Separator />
-                  <div className="space-y-3 text-sm">
-                    {study.companyProfile.details.map((detail, index) => (
-                      <div key={index} className="flex justify-between">
-                        <span className="text-muted-foreground">{detail.label}</span>
-                        <span className="font-medium">{detail.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Timeline */}
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Calendar className="w-5 h-5" />
-                    Project Timeline
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-4">
-                    {study.timeline.map((item, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <div
-                          className={`w-2 h-2 ${item.status === "success" ? "bg-green-500" : "bg-primary"} rounded-full mt-2`}
-                        ></div>
-                        <div>
-                          <p className="font-medium text-sm">{item.week}</p>
-                          <p className="text-xs text-muted-foreground">{item.description}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          </div>
-        </section>
-
-        {/* Company Overview */}
-        <section className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="max-w-5xl mx-auto space-y-12">
-              {/* Objective Section */}
-              <div className="space-y-4">
-                <Badge variant="green" className={"w-fit mb-4"}>
-                  The Objective
-                </Badge>
-                <h2 className="text-3xl font-bold tracking-tighter">{study.objective.title}</h2>
-                <p className="text-lg text-muted-foreground">{study.objective.description}</p>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {study.objective.goals.map((goal, index) => (
-                    <div key={index} className="p-6 rounded-lg border bg-background hover:shadow-sm transition-shadow">
-                      <h4 className="font-semibold mb-2">{goal.title}</h4>
-                      <p className="text-sm text-muted-foreground">{goal.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* The Challenge Section */}
-              <div className="space-y-4">
-                <Badge variant="green" className={"w-fit mb-4"}>
-                  The Challenge
-                </Badge>
-                <h2 className="text-3xl font-bold tracking-tighter">{study.challenge.title}</h2>
-                <p className="text-lg text-muted-foreground">{study.challenge.description}</p>
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="p-6 rounded-lg border bg-background hover:shadow-sm transition-shadow">
-                    <h4 className="font-semibold mb-2">{study.challenge.keyProblems.title}</h4>
-                    <ul className="text-sm text-muted-foreground space-y-3">
-                      {study.challenge.keyProblems.items.map((item, index) => (
-                        <li key={index}>• {item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="p-6 rounded-lg border bg-background hover:shadow-sm transition-shadow">
-                    <h4 className="font-semibold mb-2">{study.challenge.businessImpact.title}</h4>
-                    <ul className="text-sm text-muted-foreground space-y-3">
-                      {study.challenge.businessImpact.items.map((item, index) => (
-                        <li key={index}>• {item}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-
-              <Separator />
-
-              {/* The Solution Section */}
-              <div className="space-y-4">
-                <Badge variant="green" className={"w-fit mb-4"}>
-                  The Solution
-                </Badge>
-                <h2 className="text-3xl font-bold tracking-tighter">{study.solution.title}</h2>
-                <p className="text-lg text-muted-foreground">{study.solution.description}</p>
-
-                <div className="space-y-6">
-                  {study.solution.steps.map((step, index) => (
-                    <div key={index} className="flex items-start gap-4">
-                      <div className="flex-shrink-0 w-8 h-8 bg-primary text-primary-foreground rounded-full flex items-center justify-center font-bold">
-                        {step.number}
-                      </div>
-                      <div>
-                        <h4 className="font-semibold text-lg mb-2">{step.title}</h4>
-                        <p className="text-muted-foreground mb-3">{step.description}</p>
-                        <div className="grid md:grid-cols-1 gap-3">
-                          {step.features.map((feature, featureIndex) => (
-                            <div key={featureIndex} className="flex items-center gap-2 text-sm">
-                              <CheckCircle className="w-4 h-4 text-green-500" />
-                              <span>{feature}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Key Learnings */}
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-muted/50">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="text-center mb-12">
-              <Badge variant="green" className={"w-fit mb-4"}>
-                Key Learnings & Insights
-              </Badge>
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl mb-4">{study.keyLearnings.title}</h2>
-              <p className="text-xl text-muted-foreground max-w-3xl mx-auto">{study.keyLearnings.description}</p>
-            </div>
-
-            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {study.keyLearnings.categories.map((category, index) => {
-                const Icon = getIcon(category.icon)
-                return (
-                  <Card key={index}>
-                    <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                        <Icon className={`w-5 h-5`} />
-                        {category.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <ul className="space-y-2 text-sm">
-                        {category.items.map((item, itemIndex) => (
-                          <li key={itemIndex} className="flex items-start gap-2">
-                            <Check className="w-4 h-4 text-green-500 mt-0.5 flex-shrink-0" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </CardContent>
-                  </Card>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-
-        {/* More Case Studies */}
-
-        <section className="w-full py-12 md:py-24 lg:py-32">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="text-center space-y-2 mb-12">
-              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl">More Success Stories</h2>
-              <p className="text-muted-foreground md:text-lg">Explore how other companies achieved results</p>
-            </div>
-            <div className="grid gap-6 md:grid-cols-3">
-              {otherStudies.map((relatedStudy) => (
-                <Card key={relatedStudy.slug} className="h-full hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6 space-y-4">
-                    <Badge variant="secondary" className="w-fit">
-                      {relatedStudy.industry}
-                    </Badge>
-                    <h3 className="text-xl font-bold">{relatedStudy.title}</h3>
-                    <p className="text-sm text-muted-foreground line-clamp-3">{relatedStudy.descriptionShort}</p>
-                    <div className="flex items-center justify-end pt-2">
-                      <Button variant="ghost" size="sm" asChild>
-                        <Link href={`/case-studies/${relatedStudy.slug}`}>
-                          Read More
-                          <ArrowRight className="w-4 h-4 ml-2" />
-                        </Link>
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-
-            <div className="mt-12 text-center">
-              <Link href="/case-studies">
-                <Button size="lg" variant="outline">
-                  View All Case Studies
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="w-full py-12 md:py-24 lg:py-32 bg-primary text-primary-foreground">
-          <div className="container mx-auto max-w-7xl px-4 md:px-6">
-            <div className="flex flex-col items-center justify-center space-y-4 text-center">
-              <div className="space-y-2">
-                <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Ready to Achieve Similar Results?</h2>
-                <p className="max-w-[600px] text-primary-foreground/80 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                  Start your free trial today and see how optml.ai can transform your content performance.
-                </p>
-              </div>
-              <div className="flex flex-col gap-2 min-[400px]:flex-row">
-                <Button size="lg" variant="secondary" className="gap-2" asChild>
-                  <Link href="/signup">
-                    Start Free Trial
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="gap-2 bg-transparent border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10"
-                  asChild
-                >
-                  <Link href="/schedule-demo">
-                    <Calendar className="w-4 h-4" />
-                    Schedule Demo
-                  </Link>
-                </Button>
-              </div>
-              <div className="flex flex-wrap justify-center gap-4 text-sm text-primary-foreground/60">
-                <div className="flex items-center gap-1">
-                  <Check className="w-4 h-4" />
-                  14-day free trial
-                </div>
-                <div className="flex items-center gap-1">
-                  <Check className="w-4 h-4" />
-                  No credit card required
-                </div>
-                <div className="flex items-center gap-1">
-                  <Check className="w-4 h-4" />
-                  5-minute setup
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
+          </motion.div>
+        </div>
+      </section>
     </div>
-  )
-}
+  );
+};
+
+export default CaseStudyDetail;
