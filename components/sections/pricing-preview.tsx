@@ -68,11 +68,10 @@ const PricingPreview = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.08 }}
-              className={`rounded-lg border p-6 ${
-                plan.highlight
+              className={`rounded-lg border p-6 ${plan.highlight
                   ? "border-primary bg-primary/5 glow-border"
                   : "border-border bg-card"
-              }`}
+                }`}
             >
               <h3 className="font-semibold text-foreground mb-1">{plan.name}</h3>
               <div className="flex items-baseline gap-1 mb-1">
@@ -98,11 +97,15 @@ const PricingPreview = () => {
           <p className="text-sm text-muted-foreground">
             (heatmap + context testing + optimization insights)
           </p>
-          <Button variant="hero" size="lg" className="mt-4" id="install" asChild>
+          {/* <Button variant="hero" size="lg" className="mt-4" id="install" asChild>
             <a href="#install">
               <Download size={18} />
               Install Extension
             </a>
+          </Button> */}
+          <Button variant="hero" size="lg" className="mt-4" id="install" disabled>
+            <Download size={18} />
+            Install Extension — Coming Soon
           </Button>
         </div>
       </div>

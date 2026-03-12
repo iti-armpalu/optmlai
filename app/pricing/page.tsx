@@ -131,8 +131,12 @@ const Pricing = () => {
 
                     <div className="text-center mt-16 space-y-3">
                         <p className="text-muted-foreground">Start free. See results in minutes.</p>
-                        <Button variant="hero" size="lg" asChild>
+                        {/* <Button variant="hero" size="lg" asChild>
                             <a href="#install"><Download size={18} /> Install Chrome Extension — Free</a>
+                        </Button> */}
+                        <Button variant="hero" size="lg" className="text-base px-10 py-6" disabled>
+                            <Download size={18} />
+                            Install Chrome Extension — Coming Soon
                         </Button>
                     </div>
                 </div>

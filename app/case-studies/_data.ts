@@ -32,7 +32,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "bose-roas-optimization",
     hero: {
-      title: "How Context Optimization Increased Bose RoAS by",
+      title: "How Context Optimization Increased Bose ROAS by",
       highlightWord: "24%",
       subtitle:
         "Predictive creative analysis revealed why high CTR wasn't driving conversions — and how contextual optimization improved performance across retailers.",
@@ -119,8 +119,8 @@ export const caseStudies: CaseStudy[] = [
           "Predicting performance before deployment improves efficiency immediately.",
       },
     ],
-    listingMetric: "+24% RoAS",
-    listingTitle: "Bose — Context Optimization",
+    listingMetric: "+24% ROAS",
+    listingTitle: "Bose: Context Optimization",
     listingDescription:
       "After repositioning creative for contextual relevance across 3 major retailers.",
   },
@@ -217,7 +217,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     listingMetric: "+86% Sales",
-    listingTitle: "Lux — Creative Clarity",
+    listingTitle: "Lux: Creative Clarity",
     listingDescription:
       "After aligning visual simplicity and shopper context across in-store digital screens.",
   },
@@ -314,7 +314,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     listingMetric: "4.5× Engagement",
-    listingTitle: "Spinneys — In-Store Optimization",
+    listingTitle: "Spinneys: In-Store Optimization",
     listingDescription:
       "After optimizing screen placement, creative clarity, and daypart timing across stores.",
   },
@@ -412,7 +412,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     listingMetric: "3× ROAS",
-    listingTitle: "American Greetings — Holiday Optimization",
+    listingTitle: "American Greetings: Holiday Optimization",
     listingDescription:
       "After simplifying visuals and aligning creative to shopper zones across Target and Walmart.",
   },

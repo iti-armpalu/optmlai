@@ -26,7 +26,7 @@ const Product = () => {
         <div className="container mx-auto px-4 md:px-6">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto text-center mb-20">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">How optml <span className="text-gradient">works.</span></h1>
-            <p className="text-lg text-muted-foreground">Capture any creative.<br />Test it across real contexts.<br />See what to fix before you spend money.</p>
+            <p className="text-lg text-muted-foreground">Capture any creative.<br />Test it across real marketing contexts.<br />See what to fix before you spend money.</p>
           </motion.div>
 
           {/* Workflow */}
@@ -51,7 +51,7 @@ const Product = () => {
           {/* Inside the Report */}
           <div className="max-w-4xl mx-auto mb-24">
             <h2 className="text-2xl font-bold text-foreground mb-3 text-center">Inside the Report</h2>
-            <p className="text-muted-foreground text-center mb-10">Every report turns your creative into a structured performance breakdown.</p>
+            <p className="text-muted-foreground text-center mb-10">Every report turns your creative into a clear performance breakdown.</p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {tabs.map((t, i) => (
                 <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="p-5 rounded-lg border border-border bg-card hover:border-primary/30 transition-colors">
@@ -76,7 +76,7 @@ const Product = () => {
                   title: "Visual Attention",
                   lines: [
                     "In crowded digital feeds, attention is the first filter. If visual hierarchy is weak, your message is ignored.",
-                    "optml models attention flow and visual weight to predict whether key elements (headline, CTA, product) are seen first — or missed entirely.",
+                    "optml models attention flow and visual weight to predict whether key elements (headline, CTA, product) are seen first or missed entirely.",
                   ],
                 },
                 {
@@ -92,7 +92,7 @@ const Product = () => {
                   title: "Cognitive Load",
                   lines: [
                     "When a creative asks the brain to process too much, performance drops. High cognitive load reduces clarity and slows decision-making.",
-                    "optml analyzes structural complexity, message density, and competing focal points to estimate whether your creative feels intuitive — or overwhelming.",
+                    "optml analyzes structural complexity, message density, and competing focal points to estimate whether your creative feels intuitive or overwhelming.",
                   ],
                 },
               ].map((item, i) => (
@@ -110,7 +110,7 @@ const Product = () => {
           {/* The Science Behind the Scores */}
           <div className="max-w-4xl mx-auto mb-24">
             <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">The Science Behind the <span className="text-gradient">Scores</span></h2>
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">The Science Behind the <span className="text-gradient">Performance Scores</span></h2>
               <p className="text-muted-foreground max-w-xl mx-auto">optml combines visual modeling, behavioral research, and machine learning to simulate how creatives perform before launch.</p>
             </motion.div>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -139,9 +139,12 @@ const Product = () => {
             <h2 className="text-2xl font-bold text-foreground mb-4">Built for Fast Iteration</h2>
             <p className="text-lg text-foreground font-medium mb-2">Fix → Re-test → Improve → Launch with confidence.</p>
             <p className="text-muted-foreground mb-10">Validate changes in minutes and iterate before spending real budget.</p>
-            <p className="text-sm text-muted-foreground italic mb-8">optml is designed for pre-launch validation — not post-launch regret.</p>
-            <Button variant="hero" size="lg" asChild>
+            <p className="text-sm text-muted-foreground italic mb-8">optml is designed for pre-launch validation.</p>
+            {/* <Button variant="hero" size="lg" asChild>
               <a href="#install">Install Extension — Free</a>
+            </Button> */}
+            <Button variant="hero" size="lg" disabled>
+              Install Extension — Coming Soon
             </Button>
             <p className="text-sm text-muted-foreground/60 mt-4">Free 3 tests · No credit card required</p>
           </div>

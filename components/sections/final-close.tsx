@@ -20,11 +20,15 @@ const FinalClose = () => {
           <p className="text-lg text-muted-foreground mb-8">
             Know what works before you spend.
           </p>
-          <Button variant="hero" size="lg" className="text-base px-10 py-6" asChild>
+          {/* <Button variant="hero" size="lg" className="text-base px-10 py-6" asChild>
             <a href="#install">
               <Download size={18} />
               Install Chrome Extension — Free
             </a>
+          </Button> */}
+          <Button variant="hero" size="lg" className="text-base px-10 py-6" disabled>
+            <Download size={18} />
+            Install Chrome Extension — Coming Soon
           </Button>
         </motion.div>
       </div>

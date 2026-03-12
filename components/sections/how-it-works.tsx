@@ -36,7 +36,7 @@ const HowItWorks = () => {
                     className="text-center mb-16"
                 >
                     <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-                        Better creative decisions in <span className="text-gradient">minutes, not days.</span>
+                        From screenshot to decision in <span className="text-gradient">minutes, not days.</span>
                     </h2>
                     <p className="text-lg text-muted-foreground max-w-xl mx-auto mb-2">
                         Upload or capture any creative.<br />

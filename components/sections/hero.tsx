@@ -34,13 +34,17 @@ const Hero = () => {
               See what will convert, what won't, and what to fix — before you spend.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button variant="hero" size="lg" className="text-base px-8 py-6" asChild>
+              {/* <Button variant="hero" size="lg" className="text-base px-8 py-6" asChild>
                 <a href="#install">
                   <Download size={18} />
                   Install Chrome Extension — Free
                 </a>
+              </Button> */}
+              <Button variant="hero" size="lg" className="text-base px-8 py-6" disabled>
+                <Download size={18} />
+                Install Chrome Extension — Coming Soon
               </Button>
-              <Button
+              {/* <Button
                 variant="hero-secondary"
                 size="lg"
                 className="text-base px-8 py-6"
@@ -48,13 +52,22 @@ const Hero = () => {
               >
                 <Play size={18} />
                 Watch 60s Demo
+              </Button> */}
+              <Button
+                variant="hero-secondary"
+                size="lg"
+                className="text-base px-8 py-6"
+                disabled
+              >
+                <Play size={18} />
+                Watch 60s Demo — Coming Soon
               </Button>
             </div>
             <p className="text-sm text-muted-foreground/60 mt-4">3 free credits included. No card required.</p>
           </motion.div>
 
           {/* Right - Video placeholder */}
-          <motion.div
+          {/* <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -70,14 +83,13 @@ const Hero = () => {
                   <span className="text-sm text-muted-foreground">60s product demo</span>
                 </div>
               </div>
-              {/* Fake UI chrome */}
               <div className="absolute top-0 left-0 right-0 h-8 bg-secondary/50 flex items-center px-3 gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-muted-foreground/20" />
                 <div className="w-2.5 h-2.5 rounded-full bg-muted-foreground/20" />
                 <div className="w-2.5 h-2.5 rounded-full bg-muted-foreground/20" />
               </div>
             </div>
-          </motion.div>
+          </motion.div> */}
         </div>
       </div>
 

@@ -36,29 +36,30 @@ const Navbar = () => {
             <Link
               key={item.href}
               href={item.href}
-              className={`text-sm font-medium transition-colors ${
-                isActive(item.href)
+              className={`text-sm font-medium transition-colors ${isActive(item.href)
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground"
-              }`}
+                }`}
             >
               {item.label}
             </Link>
           ))}
 
-          <Link
+          {/* <Link
             href="/login"
-            className={`text-sm font-medium transition-colors ${
-              pathname === "/login"
+            className={`text-sm font-medium transition-colors ${pathname === "/login"
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
-            }`}
+              }`}
           >
             Login
-          </Link>
+          </Link> */}
 
-          <Button variant="nav" size="sm" asChild>
+          {/* <Button variant="nav" size="sm" asChild>
             <a href="#install">Install Extension</a>
+          </Button> */}
+          <Button variant="nav" size="sm" disabled>
+            Install Extension — Coming Soon
           </Button>
         </div>
 
@@ -87,11 +88,10 @@ const Navbar = () => {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className={`text-sm font-medium py-2 transition-colors ${
-                    isActive(item.href)
+                  className={`text-sm font-medium py-2 transition-colors ${isActive(item.href)
                       ? "text-foreground"
                       : "text-muted-foreground hover:text-foreground"
-                  }`}
+                    }`}
                 >
                   {item.label}
                 </Link>

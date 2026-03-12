@@ -230,8 +230,8 @@ const CaseStudyDetail = () => {
               optml analyzes visual attention, context fit, and cognitive clarity to show what to fix before you spend budget.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button variant="hero" size="lg" className="text-base px-8 py-6" asChild>
-                <a href="#install">Try optml free</a>
+              <Button variant="hero" size="lg" className="text-base px-8 py-6" disabled>
+                <a href="">Try optml free</a>
               </Button>
               {otherStudies.length > 0 && (
                 <Button variant="hero-secondary" size="lg" className="text-base px-8 py-6" asChild>

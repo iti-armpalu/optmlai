@@ -1,26 +1,25 @@
 'use client'
 
 import { motion } from "framer-motion";
-import { Gauge, Eye, Layers, Lightbulb } from "lucide-react";
 
 const features = [
   {
-    icon: Gauge,
+    image: "performance-scoring.png",
     title: "Performance Scoring",
     description: "Visual and cognitive impact scores — before launch.",
   },
   {
-    icon: Eye,
+    image: "attention-heatmap.png",
     title: "Attention Heatmaps",
     description: "See where users focus first.",
   },
   {
-    icon: Layers,
+    image: "context-testing.png",
     title: "Context Testing",
     description: "Know where this creative will actually perform.",
   },
   {
-    icon: Lightbulb,
+    image: "score-drivers.png",
     title: "Score Drivers",
     description: "Clear reasons. Clear fixes.",
   },
@@ -51,9 +50,9 @@ const WhatYouGet = () => {
               className="rounded-lg border border-border bg-card p-6 hover:border-primary/30 transition-colors group"
             >
               {/* Screenshot placeholder */}
-              <div className="w-full aspect-video rounded-md bg-secondary border border-border mb-4 group-hover:border-primary/30 transition-colors overflow-hidden">
+              <div className="w-full aspect-square rounded-md bg-secondary border border-border mb-4 group-hover:border-primary/30 transition-colors overflow-hidden">
                 <img
-                  src="/placeholder.svg"
+                  src={f.image}
                   alt={f.title}
                   className="w-full h-full object-cover"
                   loading="lazy"
