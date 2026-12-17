@@ -2,6 +2,7 @@ import Link from "next/link"
 import { cn } from "@/lib/utils"
 import { NordaAd } from "./norda-ad"
 import { WaitlistForm } from "./waitlist-form"
+import { PLANS as plans } from "@/components/pricing/plans"
 import { Eyebrow, LAUNCH_NOTE, PrimaryButton, ScoreBar, SecondaryButton, SectionTitle, toneFor, wrap } from "./ui"
 
 /* ── Hero ─────────────────────────────────────────────── */
@@ -329,13 +330,6 @@ export function WhoItsFor() {
 }
 
 /* ── Pricing ──────────────────────────────────────────── */
-const plans = [
-  { name: "Free", price: "$0", per: "", credits: "3 credits", popular: false, cta: { label: "Join the waitlist", href: "#waitlist" } },
-  { name: "Starter", price: "$5", per: "/month", credits: "10 credits", popular: false, cta: { label: "Join the waitlist", href: "#waitlist" } },
-  { name: "Standard", price: "$15", per: "/month", credits: "30 credits", popular: true, cta: { label: "Join the waitlist", href: "#waitlist" } },
-  { name: "Growth", price: "$30", per: "/month", credits: "50 credits", popular: false, cta: { label: "Join the waitlist", href: "#waitlist" } },
-  { name: "Agency", price: "Custom", per: "", credits: "Unlimited", popular: false, cta: { label: "Book a demo", href: "/schedule-demo" } },
-]
 
 export function Pricing() {
   return (
