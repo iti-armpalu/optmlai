@@ -7,7 +7,7 @@ import { LAUNCH_NOTE } from "./ui"
 
 type Status = "idle" | "sending" | "done" | "error"
 
-export function WaitlistForm({ source, dark = false, center = false }: { source: string; dark?: boolean; center?: boolean }) {
+export function WaitlistForm({ source, dark = false, center = false, demoLink = true }: { source: string; dark?: boolean; center?: boolean; demoLink?: boolean }) {
   const id = useId()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<Status>("idle")
@@ -76,12 +76,14 @@ export function WaitlistForm({ source, dark = false, center = false }: { source:
         </p>
       )}
       <span className={cn("mono-eyebrow", muted)}>{LAUNCH_NOTE}</span>
+      {demoLink && (
       <span className={cn("text-sm", muted)}>
         Want to see it first?{" "}
         <Link href="/schedule-demo" className={cn("font-semibold underline underline-offset-4", dark ? "text-white" : "text-foreground")}>
           Book a demo
         </Link>
       </span>
+      )}
     </div>
   )
 }
