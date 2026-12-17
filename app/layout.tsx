@@ -22,8 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-       <body className={`${inter.variable} ${geistMono.variable} font-sans antialiased`}>
+    <html lang="en" className={`${inter.variable} ${geistMono.variable}`}>
+       <body className="font-sans antialiased">
        <Navbar />
         {children}
         {/* <Toaster position="top-right" /> */}

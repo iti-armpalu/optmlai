@@ -263,7 +263,7 @@
 
 /* ── Optml design system v2: data voice, annotation layer, overlay, scan ── */
 @utility mono-eyebrow {
-  font-family: var(--font-mono);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1rem;
@@ -271,7 +271,7 @@
   text-transform: uppercase;
 }
 @utility mono-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 500;
   font-size: 0.6875rem;
   line-height: 1rem;
@@ -279,7 +279,7 @@
   text-transform: uppercase;
 }
 @utility mono-data {
-  font-family: var(--font-mono);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 500;
   font-size: 0.75rem;
   line-height: 1rem;
@@ -296,7 +296,7 @@
   white-space: nowrap;
   background: var(--annotation);
   color: #FFFFFF;
-  font-family: var(--font-mono);
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-weight: 500;
   font-size: 0.6875rem;
   line-height: 1rem;
