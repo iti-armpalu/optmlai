@@ -45,19 +45,19 @@ export function DemoConfirmation({ event }: DemoConfirmationProps) {
 
       <div className="bg-gray-50 rounded-lg p-6 space-y-4">
         <div className="flex items-center justify-center space-x-2">
-          <Calendar className="h-5 w-5 text-blue-600" />
+          <Calendar className="h-5 w-5 text-foreground" />
           <span className="font-medium">{formatDate(startDate)}</span>
         </div>
 
         <div className="flex items-center justify-center space-x-2">
-          <Clock className="h-5 w-5 text-blue-600" />
+          <Clock className="h-5 w-5 text-foreground" />
           <span>
             {formatTime(startDate)} - {formatTime(endDate)}
           </span>
         </div>
 
         <div className="flex items-center justify-center space-x-2">
-          <Video className="h-5 w-5 text-blue-600" />
+          <Video className="h-5 w-5 text-foreground" />
           <span>Video call link will be in your calendar invite</span>
         </div>
       </div>
