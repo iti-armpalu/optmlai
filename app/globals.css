@@ -245,22 +245,6 @@
   }
 }
 
-@layer utilities {
-  .text-gradient {
-    /* two-tone headlines: the second phrase in muted ink (design system: no brand hue) */
-    color: #71717A;
-  }
-
-  .glow-border {
-    /* shadow-md from the design system */
-    box-shadow: 0 4px 12px rgba(24, 24, 27, 0.08);
-  }
-
-  .section-padding {
-    @apply py-20 md:py-28 lg:py-32;
-  }
-}
-
 /* ── Optml design system v2: data voice, annotation layer, overlay, scan ── */
 @utility mono-eyebrow {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
