@@ -1,6 +1,5 @@
 export interface CaseStudy {
   slug: string;
-  brand: string;
   hero: {
     title: string;
     highlightWord: string;
@@ -11,13 +10,11 @@ export interface CaseStudy {
     summary: string;
   };
   problem: {
-    headline: string;
     intro: string;
     issues: string[];
     result: string;
   };
   approach: {
-    headline: string;
     steps: { title: string; description: string }[];
   };
   whatChanged: {
@@ -34,12 +31,11 @@ export interface CaseStudy {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "bose-roas-optimization",
-    brand: "Bose",
     hero: {
-      title: "How context optimization increased Bose ROAS by",
+      title: "How Context Optimization Increased Bose ROAS by",
       highlightWord: "24%",
       subtitle:
-        "Predictive creative analysis revealed why high CTR wasn't driving conversions, and how contextual optimization improved performance across retailers.",
+        "Predictive creative analysis revealed why high CTR wasn't driving conversions — and how contextual optimization improved performance across retailers.",
     },
     results: {
       metrics: [
@@ -51,7 +47,6 @@ export const caseStudies: CaseStudy[] = [
         "Performance improved within the first campaign cycle after contextual creative adjustments.",
     },
     problem: {
-      headline: "High clicks, low sales.",
       intro:
         "Bose's digital campaigns were optimized using surface metrics like CTR, but high engagement wasn't translating into purchases. Mobile ads generated clicks. Conversions happened elsewhere.",
       issues: [
@@ -64,7 +59,6 @@ export const caseStudies: CaseStudy[] = [
         "Budget was being allocated to high-click placements that weren't driving revenue.",
     },
     approach: {
-      headline: "Four steps, one campaign cycle.",
       steps: [
         {
           title: "Mapped the shopper journey",
@@ -132,9 +126,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "lux-sales-optimization",
-    brand: "Lux",
     hero: {
-      title: "How context and creative clarity increased Lux sales by",
+      title: "How Context & Creative Clarity Increased Lux Sales by",
       highlightWord: "86%",
       subtitle:
         "Behavior-led creative optimization across in-store digital screens revealed how visual simplicity, ingredient recognition, and shopper context directly impact sales.",
@@ -149,7 +142,6 @@ export const caseStudies: CaseStudy[] = [
         "Clearer visuals and context-aligned messaging improved both attention and purchase correlation within the first campaign cycle.",
     },
     problem: {
-      headline: "Seen, but not bought.",
       intro:
         "Lux's digital screen campaign generated visibility but lacked clarity on what actually drove purchase. In-store environments are fast-moving and cognitively demanding. Complex visuals and unfamiliar ingredients reduced message absorption and conversion.",
       issues: [
@@ -163,7 +155,6 @@ export const caseStudies: CaseStudy[] = [
         "Attention didn't consistently translate into purchase.",
     },
     approach: {
-      headline: "Four steps, one campaign cycle.",
       steps: [
         {
           title: "Mapped shopper zones",
@@ -232,12 +223,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "spinneys-in-store-engagement",
-    brand: "Spinneys",
     hero: {
-      title: "How behavioral context optimization increased in-store engagement",
+      title: "How Behavioral Context Optimization Increased In-Store Engagement",
       highlightWord: "4.5×",
       subtitle:
-        "Digital screen placement, timing, and creative clarity were optimized using behavioral analytics, turning passive visibility into measurable shopper engagement.",
+        "Digital screen placement, timing, and creative clarity were optimized using behavioral analytics — turning passive visibility into measurable shopper engagement.",
     },
     results: {
       metrics: [
@@ -249,7 +239,6 @@ export const caseStudies: CaseStudy[] = [
         "Behavior-led adjustments transformed in-store screens from passive media into active engagement drivers.",
     },
     problem: {
-      headline: "High exposure, low engagement.",
       intro:
         "Spinneys deployed entrance digital screens across stores but engagement remained below network benchmarks. High ad volume didn't translate into meaningful attention or shopper action.",
       issues: [
@@ -263,7 +252,6 @@ export const caseStudies: CaseStudy[] = [
         "High exposure but low meaningful engagement.",
     },
     approach: {
-      headline: "Four steps across 1.2M+ ad plays.",
       steps: [
         {
           title: "Mapped shopper zones",
@@ -332,9 +320,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "american-greetings-holiday-roas",
-    brand: "American Greetings",
     hero: {
-      title: "How zone-based creative optimization increased holiday ROAS up to",
+      title: "How Zone-Based Creative Optimization Increased Holiday ROAS up to",
       highlightWord: "3×",
       subtitle:
         "By simplifying visuals and aligning messaging to shopper mindset, American Greetings built a scalable creative playbook that improved salience, clarity, and conversion across retail placements.",
@@ -349,7 +336,6 @@ export const caseStudies: CaseStudy[] = [
         "Simplified visuals and context-aligned messaging improved clarity, increased salience, and drove stronger purchase action across seasonal campaigns.",
     },
     problem: {
-      headline: "Strong visibility, uneven conversion.",
       intro:
         "Holiday creatives were visually strong but lacked clarity and hierarchy across different shopper environments. Multiple messages, low contrast, and competing elements slowed decision-making and reduced conversion.",
       issues: [
@@ -363,7 +349,6 @@ export const caseStudies: CaseStudy[] = [
         "Strong visibility but inconsistent conversion performance.",
     },
     approach: {
-      headline: "Four steps to a reusable playbook.",
       steps: [
         {
           title: "Benchmarked and diagnosed creative",
