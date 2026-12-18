@@ -49,7 +49,16 @@ export function BookDemo() {
               <h2 className="m-0 text-[22px] leading-7 font-[650] tracking-[-0.02em]">Pick a time</h2>
               <span className={label}>30 min · Google Meet</span>
             </div>
-            <iframe src={BOOKING_URL} title="Book a 30 minute Optml demo" className="block h-[640px] w-full border-0" />
+            {/* Google always prints the owner's name, title, duration and Meet line at the top of the
+                widget. Our header above already says this, so on wide screens we crop that block off by
+                shifting the iframe up. If Google changes its layout, adjust lg:-mt-[190px] and lg:h-[830px] together (height = 640 + crop). */}
+            <div className="overflow-hidden">
+              <iframe
+                src={BOOKING_URL}
+                title="Book a 30 minute Optml demo"
+                className="block h-[640px] w-full border-0 lg:-mt-[190px] lg:h-[830px]"
+              />
+            </div>
             <p className="m-0 border-t border-border px-7 py-3 text-sm text-text-tertiary">
               Calendar not loading?{" "}
               <a href={BOOKING_URL.replace("?gv=true", "")} target="_blank" rel="noopener noreferrer" className="font-semibold text-foreground underline underline-offset-4">
