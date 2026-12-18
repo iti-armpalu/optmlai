@@ -7,29 +7,52 @@ import { LAUNCH_NOTE } from "./ui"
 
 type Status = "idle" | "sending" | "done" | "error"
 
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+/** Friendly copy per error code from /api/waitlist. The code itself is only logged, never shown. */
+const MESSAGES: Record<string, string> = {
+  invalid_email: "That email doesn't look quite right. Check for a typo and try again.",
+  offline: "We couldn't reach our server. Check your connection and try again.",
+  default: "We couldn't save your spot just now. Please try again in a minute.",
+}
+
 export function WaitlistForm({ source, dark = false, center = false, demoLink = true }: { source: string; dark?: boolean; center?: boolean; demoLink?: boolean }) {
   const id = useId()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<Status>("idle")
   const [message, setMessage] = useState("")
+  const [ref, setRef] = useState("")
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    setStatus("sending")
     setMessage("")
+    setRef("")
+    if (!EMAIL.test(email.trim())) {
+      setStatus("error")
+      setMessage(MESSAGES.invalid_email)
+      return
+    }
+    setStatus("sending")
+    let res: Response
     try {
-      const res = await fetch("/api/waitlist", {
+      res = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, source }),
       })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error ?? "Something went wrong. Please try again.")
-      setStatus("done")
-    } catch (err) {
+    } catch {
       setStatus("error")
-      setMessage(err instanceof Error ? err.message : "Something went wrong. Please try again.")
+      setMessage(MESSAGES.offline)
+      return
     }
+    if (res.ok) {
+      setStatus("done")
+      return
+    }
+    const data: { code?: string; ref?: string } = await res.json().catch(() => ({}))
+    setStatus("error")
+    setMessage(MESSAGES[data.code ?? ""] ?? MESSAGES.default)
+    if (data.ref && data.code !== "invalid_email") setRef(data.ref)
   }
 
   const muted = dark ? "text-zinc-400" : "text-text-tertiary"
@@ -41,7 +64,7 @@ export function WaitlistForm({ source, dark = false, center = false, demoLink = 
           You&apos;re on the list. We&apos;ll email you the day we launch.
         </p>
       ) : (
-        <form onSubmit={onSubmit} className={cn("flex w-full flex-wrap gap-2", center && "justify-center")} noValidate={false}>
+        <form onSubmit={onSubmit} className={cn("flex w-full flex-wrap gap-2", center && "justify-center")} noValidate>
           <label htmlFor={id} className="sr-only">
             Work email
           </label>
@@ -49,10 +72,14 @@ export function WaitlistForm({ source, dark = false, center = false, demoLink = 
             id={id}
             type="email"
             required
+            aria-invalid={status === "error" || undefined}
             autoComplete="email"
             placeholder="you@company.com"
             value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              if (status === "error") setStatus("idle")
+            }}
             className={cn(
               "min-h-12 min-w-0 flex-[1_1_170px] rounded-md border px-4 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
               dark ? "border-zinc-600 bg-zinc-800 text-white placeholder:text-zinc-500" : "border-input bg-background text-foreground placeholder:text-text-tertiary",
@@ -71,9 +98,14 @@ export function WaitlistForm({ source, dark = false, center = false, demoLink = 
         </form>
       )}
       {status === "error" && (
-        <p role="alert" className="m-0 text-sm text-bad">
-          {message}
-        </p>
+        <div role="alert" className="flex flex-col gap-1">
+          <p className={cn("m-0 text-sm", dark ? "text-red-300" : "text-bad-ink")}>{message}</p>
+          {ref && (
+            <span className={cn("mono-label", muted)}>
+              Ref {ref}
+            </span>
+          )}
+        </div>
       )}
       <span className={cn("mono-eyebrow", muted)}>{LAUNCH_NOTE}</span>
       {demoLink && (

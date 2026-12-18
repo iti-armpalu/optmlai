@@ -1,52 +1,49 @@
 import { NextResponse } from "next/server"
+import { FIX, forward, getWebhook, redact, referenceId } from "@/lib/waitlist"
 
 /**
- * Waitlist sign-ups.
- * Set WAITLIST_WEBHOOK_URL to where sign-ups should go (Zapier, Make, a Google Sheets
- * Apps Script, Slack, your CRM...). Each sign-up is POSTed there as JSON:
- * { email, source, createdAt }.
- * Without the variable, sign-ups are only logged in development and refused in production,
- * so no email is silently lost.
+ * Waitlist sign-ups. See lib/waitlist.ts for how forwarding works and what each error code means.
+ * Responses: { ok: true } or { error, code, ref }. The form maps `code` to a friendly message.
  */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 export async function POST(req: Request) {
+  const ref = referenceId()
+
   let body: { email?: unknown; source?: unknown }
   try {
     body = await req.json()
   } catch {
-    return NextResponse.json({ error: "Invalid request." }, { status: 400 })
+    return NextResponse.json({ error: "Invalid request.", code: "bad_request", ref }, { status: 400 })
   }
 
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : ""
   const source = typeof body.source === "string" ? body.source.slice(0, 40) : "unknown"
   if (!EMAIL.test(email) || email.length > 254) {
-    return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 })
+    return NextResponse.json({ error: "Please enter a valid email address.", code: "invalid_email", ref }, { status: 400 })
   }
 
   const entry = { email, source, createdAt: new Date().toISOString() }
-  const webhook = process.env.WAITLIST_WEBHOOK_URL
+  const webhook = getWebhook()
 
-  if (!webhook) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[waitlist] (no WAITLIST_WEBHOOK_URL set, not stored)", entry)
+  if (!webhook.ok) {
+    if (webhook.code === "not_configured" && process.env.NODE_ENV !== "production") {
+      console.info(`[waitlist] ${ref} not stored (no WAITLIST_WEBHOOK_URL in development)`, entry)
       return NextResponse.json({ ok: true })
     }
-    console.error("[waitlist] WAITLIST_WEBHOOK_URL is not set")
-    return NextResponse.json({ error: "Sign-ups are not available right now. Please try again later." }, { status: 503 })
+    console.error(`[waitlist] ${ref} FAILED code=${webhook.code} source=${source} | ${webhook.detail} | fix: ${FIX[webhook.code]}`)
+    return NextResponse.json({ error: "Sign-ups are paused for a moment.", code: webhook.code, ref }, { status: 503 })
   }
 
-  try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(entry),
-    })
-    if (!res.ok) throw new Error(`Webhook responded ${res.status}`)
-  } catch (err) {
-    console.error("[waitlist] forwarding failed", err)
-    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 502 })
+  const result = await forward(webhook.url, entry)
+  if (!result.ok) {
+    console.error(
+      `[waitlist] ${ref} FAILED code=${result.code} status=${result.status ?? "-"} ms=${result.ms} ` +
+        `source=${source} webhook=${redact(webhook.url)} | ${result.detail} | fix: ${FIX[result.code]}`,
+    )
+    return NextResponse.json({ error: "We couldn't save your spot.", code: result.code, ref }, { status: 502 })
   }
 
+  console.info(`[waitlist] ${ref} ok source=${source} ms=${result.ms}`)
   return NextResponse.json({ ok: true })
 }
