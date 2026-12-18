@@ -4,21 +4,22 @@ import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { OptmlLogo } from "@/components/brand/optml-mark"
 import { NordaAd } from "@/components/home/norda-ad"
-import { ScoreBar, SeverityChip, VerdictChip, type Verdict } from "@/components/home/ui"
+import { LevelMeter, LevelText, SeverityChip, VerdictChip, type Level, type Verdict } from "@/components/home/ui"
 
 export const REPORT_TABS = [
-  { id: "overview", label: "Overview", desc: "Visual and cognitive scores, plus every fix ranked by severity." },
-  { id: "heatmap", label: "Heatmap", desc: "Where attention lands, and how much of it the CTA gets." },
+  { id: "overview", label: "Overview", desc: "Visual and cognitive impact rated High, Medium or Low, plus every fix ranked by severity." },
+  { id: "heatmap", label: "Heatmap", desc: "Where attention is likely to land, and what gets missed." },
   { id: "contexts", label: "Contexts", desc: "Run it, fix first or wrong context, across 10 placements." },
-  { id: "chat", label: "Ask Optml", desc: "Ask about your scores, fixes and contexts, in plain language." },
+  { id: "chat", label: "Ask Optml", desc: "Ask about your ratings, fixes and contexts, in plain language." },
 ] as const
 
 export type ReportTab = (typeof REPORT_TABS)[number]["id"]
 
-const scores = [
-  ["Visual impact", 74, "good", "Strong visual presence"],
-  ["Cognitive impact", 61, "warn", "Processing friction detected"],
-] as const
+// Ratings and notes as the product words them.
+const ratings: [string, Level, string][] = [
+  ["Visual impact", "high", "Creative can stop attention. Problems here are placement-driven, not structural."],
+  ["Cognitive impact", "medium", "Message requires effort to process. You are losing fast-scroll audiences."],
+]
 
 const fixes = [
   ["CTA contrast too low", "high"],
@@ -26,11 +27,11 @@ const fixes = [
   ["Headline hierarchy too flat", "medium"],
 ] as const
 
-const attention = [
-  ["Headline", 68, "good"],
-  ["Product", 20, "good"],
-  ["CTA", 12, "bad"],
-] as const
+const attention: [string, string, string][] = [
+  ["Headline", "Very high", "text-good-ink"],
+  ["Product", "High", "text-good-ink"],
+  ["CTA", "Very low", "text-bad-ink"],
+]
 
 const contexts: [string, string, Verdict][] = [
   ["Social feed", "Social · 0.5 to 2s", "run"],
@@ -57,13 +58,13 @@ function Panel({ tab }: { tab: ReportTab }) {
     case "overview":
       return (
         <div className="flex flex-col gap-3">
-          {scores.map(([label, v, tone, note]) => (
+          {ratings.map(([label, level, note]) => (
             <div key={label} className="flex flex-col gap-1.5">
               <div className="flex items-baseline justify-between">
                 <span className="mono-label text-text-tertiary">{label}</span>
-                <span className="text-[28px] font-semibold leading-8 tracking-[-0.03em] tabular-nums">{v}</span>
+                <LevelText level={level} className="text-xl tracking-[-0.02em]" />
               </div>
-              <ScoreBar value={v} tone={tone} />
+              <LevelMeter level={level} />
               <span className="text-body-sm text-muted-foreground">{note}</span>
             </div>
           ))}
@@ -81,17 +82,14 @@ function Panel({ tab }: { tab: ReportTab }) {
     case "heatmap":
       return (
         <div className="flex flex-col gap-3">
-          <span className="mono-label text-text-tertiary">Share of attention</span>
-          {attention.map(([el, pct, tone]) => (
-            <div key={el} className="flex flex-col gap-1.5">
-              <div className="flex items-baseline justify-between">
-                <span className="text-sm font-medium">{el}</span>
-                <span className={cn("mono-data", tone === "bad" ? "text-bad-ink" : "text-foreground")}>{pct}%</span>
-              </div>
-              <ScoreBar value={pct} tone={tone} />
+          <span className="mono-label text-text-tertiary">Predicted attention</span>
+          {attention.map(([el, label, ink]) => (
+            <div key={el} className="flex items-baseline justify-between gap-3 border-b border-border pb-2.5 last:border-b-0">
+              <span className="text-sm font-medium">{el}</span>
+              <span className={cn("text-sm font-semibold", ink)}>{label}</span>
             </div>
           ))}
-          <span className="text-body-sm text-muted-foreground">CTAs should get 25 to 35% of attention. This one gets 12%, which is why contrast is the top fix.</span>
+          <span className="text-body-sm text-muted-foreground">Attention clusters on the headline and product. The CTA is barely seen, which is why contrast is the top fix.</span>
         </div>
       )
     case "contexts":

@@ -48,17 +48,29 @@ export function SecondaryButton({ href, children, dark = false, className }: { h
   )
 }
 
-export function ScoreBar({ value, tone }: { value: number; tone: "good" | "warn" | "bad" }) {
-  const fill = tone === "good" ? "bg-good" : tone === "warn" ? "bg-warn" : "bg-bad"
-  return (
-    <div className="h-1 overflow-hidden rounded-full bg-chart-4" role="img" aria-label={`${value} out of 100`}>
-      <div className={cn("h-full rounded-full", fill)} style={{ width: `${value}%` }} />
-    </div>
-  )
+export type Level = "high" | "medium" | "low"
+const LEVEL: Record<Level, [string, string, string, number]> = {
+  high: ["High", "text-good-ink", "bg-good", 3],
+  medium: ["Medium", "text-warn-ink", "bg-warn", 2],
+  low: ["Low", "text-bad-ink", "bg-bad", 1],
 }
 
-export function toneFor(score: number): "good" | "warn" | "bad" {
-  return score >= 70 ? "good" : score >= 40 ? "warn" : "bad"
+/** A rating as the product shows it: a word, never a number. */
+export function LevelText({ level, className }: { level: Level; className?: string }) {
+  const [label, ink] = LEVEL[level]
+  return <span className={cn("font-semibold", ink, className)}>{label}</span>
+}
+
+/** Three-step meter for Low / Medium / High. */
+export function LevelMeter({ level, className }: { level: Level; className?: string }) {
+  const [label, , fill, n] = LEVEL[level]
+  return (
+    <div className={cn("grid grid-cols-3 gap-1", className)} role="img" aria-label={label}>
+      {[1, 2, 3].map((i) => (
+        <span key={i} className={cn("h-1 rounded-full", i <= n ? fill : "bg-chart-4")} />
+      ))}
+    </div>
+  )
 }
 
 export type Verdict = "run" | "fix" | "wrong"

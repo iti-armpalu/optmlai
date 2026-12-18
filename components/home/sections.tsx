@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 import { NordaAd } from "./norda-ad"
 import { WaitlistForm } from "./waitlist-form"
 import { PLANS as plans } from "@/components/pricing/plans"
-import { Eyebrow, LAUNCH_NOTE, PrimaryButton, ScoreBar, SecondaryButton, SectionTitle, SeverityChip, VerdictChip, wrap, type Verdict } from "./ui"
+import { Eyebrow, LAUNCH_NOTE, LevelMeter, LevelText, PrimaryButton, SecondaryButton, SectionTitle, SeverityChip, VerdictChip, wrap, type Verdict } from "./ui"
 
 /* ── Hero ─────────────────────────────────────────────── */
 export function Hero() {
@@ -28,13 +28,13 @@ export function Hero() {
           <div className="relative min-w-0 flex-[999_1_640px] md:min-h-[440px]">
             <NordaAd className="[--s:0.48] sm:[--s:0.8] lg:[--s:0.94]" />
             <div className="surface-float mt-4 flex w-64 flex-col gap-3 rounded-xl p-5 md:absolute md:right-0 md:top-[210px] md:mt-0">
-              {([["Visual impact", 74, "good"], ["Cognitive impact", 61, "warn"]] as const).map(([label, v, tone]) => (
+              {([["Visual impact", "high"], ["Cognitive impact", "medium"]] as const).map(([label, level]) => (
                 <div key={label} className="flex flex-col gap-1.5">
                   <div className="flex items-baseline justify-between">
                     <span className="mono-label text-text-tertiary">{label}</span>
-                    <span className="text-[28px] font-semibold leading-8 tracking-[-0.03em] tabular-nums">{v}</span>
+                    <LevelText level={level} className="text-xl tracking-[-0.02em]" />
                   </div>
-                  <ScoreBar value={v} tone={tone} />
+                  <LevelMeter level={level} />
                 </div>
               ))}
               <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
@@ -146,7 +146,7 @@ export function HowItWorks() {
               <span className="annotation-tag absolute -left-2 -top-[34px]">SELECT AREA · 700 × 400</span>
             </div>
           </Step>
-          <Step n="Step 02" title="Analyze" desc="Two scores, an attention heatmap and a verdict for 10 placements, in one pass.">
+          <Step n="Step 02" title="Analyze" desc="Visual and cognitive ratings, an attention heatmap and a verdict for 10 placements, in one pass.">
             <div className="relative overflow-visible">
               <NordaAd annotations={false} className="[--s:0.34]" />
               <div className="absolute inset-0 overflow-hidden rounded-[6px] [--scan-distance:136px]">
@@ -155,16 +155,16 @@ export function HowItWorks() {
               <span className="annotation-tag absolute -bottom-[30px] left-0">ANALYZING · 10 CONTEXTS</span>
             </div>
           </Step>
-          <Step n="Step 03" title="Fix" desc="Work through the fixes, ranked by severity. Re-test and watch the scores move.">
+          <Step n="Step 03" title="Fix" desc="Work through the fixes, ranked by severity. Re-test until Low turns into High.">
             <div className="flex items-end gap-7">
               {[
-                { label: "Before", score: 41, tone: "bad" as const, dim: true },
-                { label: "After fixes", score: 78, tone: "good" as const, dim: false },
+                { label: "Before", level: "low" as const, dim: true },
+                { label: "After fixes", level: "high" as const, dim: false },
               ].map((s) => (
-                <div key={s.label} className="flex w-[110px] flex-col gap-2">
+                <div key={s.label} className={cn("flex w-[120px] flex-col gap-2", s.dim && "opacity-60")}>
                   <span className="mono-label text-text-tertiary">{s.label}</span>
-                  <span className={cn("text-[48px] font-semibold leading-[48px] tracking-[-0.04em] tabular-nums", s.dim ? "text-zinc-400" : "text-foreground")}>{s.score}</span>
-                  <ScoreBar value={s.score} tone={s.tone} />
+                  <LevelText level={s.level} className="text-[36px] leading-[40px] tracking-[-0.035em]" />
+                  <LevelMeter level={s.level} />
                 </div>
               ))}
             </div>
@@ -248,15 +248,15 @@ export function WhatYouGet() {
           <SectionTitle>Make better creative decisions. Fast.</SectionTitle>
         </div>
         <div className="flex flex-wrap gap-6">
-          <Feature title="Performance scoring" desc="Visual and cognitive impact, scored before launch.">
+          <Feature title="Impact ratings" desc="Visual and cognitive impact, rated High, Medium or Low before launch.">
             <div className="flex w-[200px] flex-col gap-3">
-              {([["Visual", 74, "good"], ["Cognitive", 61, "warn"]] as const).map(([n, s, tone]) => (
+              {([["Visual", "high"], ["Cognitive", "medium"]] as const).map(([n, level]) => (
                 <div key={n} className="flex flex-col gap-1.5">
                   <div className="flex justify-between">
                     <span className="mono-label text-muted-foreground">{n}</span>
-                    <span className="text-[15px] font-semibold tabular-nums">{s}</span>
+                    <LevelText level={level} className="text-[15px]" />
                   </div>
-                  <ScoreBar value={s} tone={tone} />
+                  <LevelMeter level={level} />
                 </div>
               ))}
             </div>
@@ -347,7 +347,7 @@ export function Pricing() {
             <SectionTitle>Simple pricing. Free to start.</SectionTitle>
           </div>
           <p className="m-0 max-w-[420px] text-lead text-muted-foreground">
-            Prices at launch. 1 credit is 1 full creative analysis: scoring, heatmap, context testing and AI chat.
+            Prices at launch. 1 credit is 1 full creative analysis: ratings, fixes, heatmap, context testing and AI chat.
           </p>
         </div>
         <div className="flex flex-wrap gap-4">
@@ -382,7 +382,7 @@ export function Pricing() {
 
 /* ── Questions ────────────────────────────────────────── */
 const faq = [
-  ["What counts as a credit?", "1 credit is 1 full creative analysis: both scores, ranked fixes, heatmap, context testing and AI chat."],
+  ["What counts as a credit?", "1 credit is 1 full creative analysis: both ratings, ranked fixes, heatmap, context testing and AI chat."],
   ["Can I re-test the same creative?", "Yes. Each new analysis uses 1 credit."],
   ["What happens if I run out of credits?", "You can buy more credits or upgrade your plan at any time."],
   ["Do unused credits roll over?", "Credits reset monthly and do not roll over."],

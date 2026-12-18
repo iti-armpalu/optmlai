@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils"
 import { NordaAd } from "@/components/home/norda-ad"
 import { WaitlistForm } from "@/components/home/waitlist-form"
-import { Eyebrow, LAUNCH_NOTE, PrimaryButton, ScoreBar, SecondaryButton, SectionTitle, toneFor, wrap } from "@/components/home/ui"
+import { Eyebrow, LAUNCH_NOTE, LevelMeter, LevelText, PrimaryButton, SecondaryButton, SectionTitle, wrap, type Level } from "@/components/home/ui"
 import { InsideReport } from "./inside-report"
 import { ReportPreview } from "./report-preview"
 
@@ -170,7 +170,7 @@ export function Science() {
       <div className={cn(wrap, "flex flex-col gap-12")}>
         <div className="flex max-w-[760px] flex-col gap-5">
           <Eyebrow>04 / The science</Eyebrow>
-          <SectionTitle>What&apos;s behind the scores.</SectionTitle>
+          <SectionTitle>What&apos;s behind the ratings.</SectionTitle>
           <p className="m-0 text-lead text-muted-foreground">Visual modeling, behavioral research and machine learning, combined to simulate how a creative performs before launch.</p>
         </div>
         <ol className="m-0 list-none p-0">
@@ -187,12 +187,12 @@ export function Science() {
   )
 }
 
-// Cognitive impact score per version, as the fixes are worked through.
-const runs: [string, string, number, "good" | "warn" | "bad"][] = [
-  ["V1", "First draft · 4 fixes", 41, "bad"],
-  ["V2", "CTA contrast fixed", 58, "warn"],
-  ["V3", "Clear entry point", 71, "good"],
-  ["V4", "Run it in 8 of 10", 78, "good"],
+// Cognitive impact rating per version, as the fixes are worked through.
+const runs: [string, string, Level][] = [
+  ["V1", "First draft · 4 fixes", "low"],
+  ["V2", "CTA contrast fixed", "medium"],
+  ["V3", "Clear entry point", "high"],
+  ["V4", "Run it in 8 of 10", "high"],
 ]
 
 export function Iteration() {
@@ -207,15 +207,16 @@ export function Iteration() {
           <p className="m-0 max-w-[440px] text-lead text-muted-foreground">Validate each change in minutes and iterate before any real budget goes out.</p>
         </div>
         <div className="flex flex-wrap gap-4">
-          {runs.map(([v, label, s, tone], i) => {
+          {runs.map(([v, label, level], i) => {
             const last = i === runs.length - 1
             return (
               <div key={v} className={cn("flex flex-[1_1_200px] flex-col gap-2.5 rounded-xl border bg-background p-[22px]", last ? "border-foreground" : "border-border")}>
                 <span className="mono-label text-text-tertiary">
                   {v} · {label}
                 </span>
-                <span className={cn("text-[48px] font-semibold leading-[48px] tracking-[-0.04em] tabular-nums", last ? "text-foreground" : "text-muted-foreground")}>{s}</span>
-                <ScoreBar value={s} tone={tone} />
+                <span className="mono-label text-text-tertiary">Cognitive impact</span>
+                <LevelText level={level} className={cn("text-[40px] leading-[44px] tracking-[-0.035em]", !last && "opacity-70")} />
+                <LevelMeter level={level} />
               </div>
             )
           })}

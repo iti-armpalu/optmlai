@@ -41,12 +41,12 @@ export function NordaAd({
           <>
             <div className="annotation-box absolute left-[26px] top-[88px] h-[90px] w-[330px]">
               <span className="annotation-tag absolute -left-0.5 bottom-[calc(100%+2px)] origin-bottom-left [transform:scale(calc(1/var(--s,1)))]">
-                HEADLINE · 68% ATTENTION <span className="size-1.5 rounded-full bg-good" />
+                HEADLINE · HIGH ATTENTION <span className="size-1.5 rounded-full bg-good" />
               </span>
             </div>
             <div className="annotation-box absolute left-[26px] top-[292px] h-[62px] w-[188px]">
               <span className="annotation-tag absolute -left-0.5 bottom-[calc(100%+2px)] origin-bottom-left [transform:scale(calc(1/var(--s,1)))]">
-                CTA · 12% ATTENTION <span className="size-1.5 rounded-full bg-bad" />
+                CTA · LOW ATTENTION <span className="size-1.5 rounded-full bg-bad" />
               </span>
             </div>
             <div className="absolute left-[400px] top-[30px] h-[340px] w-[270px]">
@@ -58,7 +58,7 @@ export function NordaAd({
               ].map((pos) => (
                 <i key={pos} className={cn("absolute size-3 border-annotation [filter:drop-shadow(0_0_1.5px_#fff)_drop-shadow(0_0_1px_#fff)]", pos)} />
               ))}
-              <span className="annotation-tag absolute bottom-[calc(100%+2px)] left-0 origin-bottom-left [transform:scale(calc(1/var(--s,1)))]">PRODUCT · 20% ATTENTION</span>
+              <span className="annotation-tag absolute bottom-[calc(100%+2px)] left-0 origin-bottom-left [transform:scale(calc(1/var(--s,1)))]">PRODUCT · HIGH ATTENTION</span>
             </div>
           </>
         )}
