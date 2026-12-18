@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils"
-import { NordaAd } from "@/components/home/norda-ad"
 import { WaitlistForm } from "@/components/home/waitlist-form"
 import { Eyebrow, LAUNCH_NOTE, LevelMeter, LevelText, PrimaryButton, SecondaryButton, SectionTitle, wrap, type Level } from "@/components/home/ui"
 import { InsideReport } from "./inside-report"
 import { ReportPreview } from "./report-preview"
+import { ShotFill } from "./screens"
 
 export function ProductHero() {
   return (
@@ -16,7 +16,7 @@ export function ProductHero() {
           <WaitlistForm source="product-hero" />
         </div>
         <div className="flex min-w-0 flex-[999_1_560px] justify-end">
-          <ReportPreview interactive={false} />
+          <ReportPreview priority />
         </div>
       </div>
     </section>
@@ -36,10 +36,6 @@ function Step({ n, title, desc, children }: { n: string; title: string; desc: st
   )
 }
 
-function Chip({ children, on = false }: { children: React.ReactNode; on?: boolean }) {
-  return <span className={cn("mono-label rounded-md px-2 py-1", on ? "bg-primary text-primary-foreground" : "border border-border bg-background text-foreground")}>{children}</span>
-}
-
 export function Workflow() {
   return (
     <section className="border-y border-border bg-sidebar py-24 md:py-32">
@@ -50,44 +46,16 @@ export function Workflow() {
         </div>
         <div className="flex flex-wrap gap-7">
           <Step n="01" title="Capture creative" desc="Screenshot any ad or landing page, or upload a creative.">
-            <div className="relative">
-              <NordaAd annotations={false} className="[--s:0.3]" />
-              <div className="absolute -inset-[7px] rounded-lg border-[1.5px] border-dashed border-annotation" />
-              <span className="annotation-tag absolute -left-[7px] -top-8">SELECT AREA</span>
-            </div>
+            <ShotFill name="capture" />
           </Step>
           <Step n="02" title="Confirm elements and context" desc="Check the detected headline, CTA, logo and imagery, and pick the channel and goal.">
-            <div className="flex w-[220px] flex-col gap-2.5">
-              <span className="mono-label text-text-tertiary">Detected elements</span>
-              <div className="flex flex-wrap gap-1.5">
-                <Chip on>Headline</Chip>
-                <Chip on>CTA</Chip>
-                <Chip on>Logo</Chip>
-                <Chip>Imagery</Chip>
-              </div>
-              <span className="mono-label mt-1 text-text-tertiary">Context</span>
-              <div className="flex justify-between rounded-lg border border-input bg-background px-3 py-2 text-[13px]">
-                <span>Social · Awareness</span>
-                <span className="text-text-tertiary">Change</span>
-              </div>
-            </div>
+            <ShotFill name="confirmElements" fit="cover" position="top" />
           </Step>
           <Step n="03" title="Generate report" desc="Visual impact, cognitive load and contextual performance, analyzed in minutes.">
-            <div className="relative">
-              <NordaAd annotations={false} className="[--s:0.3]" />
-              <div className="absolute inset-0 overflow-hidden rounded-[5px] [--scan-distance:120px]">
-                <div className="animate-scan absolute inset-x-0 top-0 h-px bg-annotation shadow-[0_0_0_1px_rgba(255,255,255,0.8),0_0_14px_4px_rgba(255,255,255,0.7)]" />
-              </div>
-              <span className="annotation-tag absolute -bottom-7 left-0">ABOUT 3 MIN</span>
-            </div>
+            <ShotFill name="analysing" />
           </Step>
           <Step n="04" title="Explore insights" desc="See where it will perform, what's hurting conversion, and how to fix it.">
-            <div className="flex w-[230px] flex-col gap-2">
-              <span className="max-w-[180px] self-end rounded-[12px_12px_4px_12px] bg-primary px-3 py-2 text-[12.5px] leading-[17px] text-primary-foreground">Why is the cognitive score low?</span>
-              <span className="max-w-[210px] self-start rounded-[12px_12px_12px_4px] border border-border bg-background px-3 py-2 text-[12.5px] leading-[17px]">
-                The sub-headline asks for too much, too early. Lead with the product, then the benefit.
-              </span>
-            </div>
+            <ShotFill name="chat" fit="cover" />
           </Step>
         </div>
       </div>

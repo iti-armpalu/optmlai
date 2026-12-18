@@ -34,7 +34,7 @@ export function InsideReport() {
         })}
       </ol>
       <div className="min-w-0 flex-[999_1_560px]">
-        <ReportPreview tab={tab} onTabChange={setTab} />
+        <ReportPreview tab={tab} className="max-h-[620px] [&_img]:object-top" />
       </div>
     </div>
   )

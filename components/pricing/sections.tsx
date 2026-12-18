@@ -95,7 +95,7 @@ export function WhatACreditBuys() {
           </div>
         </div>
         <div className="flex min-w-0 flex-[999_1_520px] justify-end">
-          <ReportPreview interactive={false} />
+          <ReportPreview />
         </div>
       </div>
     </section>
