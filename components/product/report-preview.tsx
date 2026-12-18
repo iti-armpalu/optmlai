@@ -4,36 +4,51 @@ import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { OptmlLogo } from "@/components/brand/optml-mark"
 import { NordaAd } from "@/components/home/norda-ad"
-import { ScoreBar, toneFor } from "@/components/home/ui"
+import { ScoreBar, SeverityChip, VerdictChip, type Verdict } from "@/components/home/ui"
 
 export const REPORT_TABS = [
-  { id: "overview", label: "Overview", desc: "Performance scores and priority fixes in one snapshot." },
-  { id: "heatmap", label: "Heatmap", desc: "Predicted attention flow and visual hierarchy issues." },
-  { id: "contexts", label: "Contexts", desc: "How the creative performs across marketing environments." },
-  { id: "drivers", label: "Score drivers", desc: "What pushes performance up or down, and what to change." },
-  { id: "chat", label: "AI chat", desc: "Ask direct questions and get actionable recommendations." },
+  { id: "overview", label: "Overview", desc: "Visual and cognitive scores, plus every fix ranked by severity." },
+  { id: "heatmap", label: "Heatmap", desc: "Where attention lands, and how much of it the CTA gets." },
+  { id: "contexts", label: "Contexts", desc: "Run it, fix first or wrong context, across 10 placements." },
+  { id: "chat", label: "Ask Optml", desc: "Ask about your scores, fixes and contexts, in plain language." },
 ] as const
 
 export type ReportTab = (typeof REPORT_TABS)[number]["id"]
 
-const contexts: [string, string, number][] = [
-  ["Instagram feed", "Social", 86],
-  ["YouTube pre-roll", "Video", 74],
-  ["Display banner", "Display", 61],
-  ["Billboard", "Out of home", 34],
-]
-const overviewContexts = contexts.filter(([n]) => n !== "YouTube pre-roll")
+const scores = [
+  ["Visual impact", 74, "good", "Strong visual presence"],
+  ["Cognitive impact", 61, "warn", "Processing friction detected"],
+] as const
 
-function ContextRow({ name, meta, score }: { name: string; meta: string; score: number }) {
+const fixes = [
+  ["CTA contrast too low", "high"],
+  ["No clear entry point", "high"],
+  ["Headline hierarchy too flat", "medium"],
+] as const
+
+const attention = [
+  ["Headline", 68, "good"],
+  ["Product", 20, "good"],
+  ["CTA", 12, "bad"],
+] as const
+
+const contexts: [string, string, Verdict][] = [
+  ["Social feed", "Social · 0.5 to 2s", "run"],
+  ["Category grid", "E-commerce · 0.5 to 3s", "fix"],
+  ["Product page", "E-commerce · 5 to 20s", "run"],
+  ["Billboards and transit", "Retail · 1 to 2s", "fix"],
+]
+
+function Bubble({ me, children }: { me?: boolean; children: React.ReactNode }) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_40px_72px] items-center gap-3 border-b border-border py-2.5 last:border-b-0">
-      <div className="flex min-w-0 flex-col">
-        <span className="text-[13px] font-medium">{name}</span>
-        <span className="mono-label text-text-tertiary">{meta}</span>
-      </div>
-      <span className="text-right text-[22px] font-semibold tracking-[-0.03em] tabular-nums">{score}</span>
-      <ScoreBar value={score} tone={toneFor(score)} />
-    </div>
+    <span
+      className={cn(
+        "max-w-[250px] px-3 py-2 text-[13px] leading-[18px]",
+        me ? "self-end rounded-[12px_12px_4px_12px] bg-primary text-primary-foreground" : "self-start rounded-[12px_12px_12px_4px] border border-border",
+      )}
+    >
+      {children}
+    </span>
   )
 }
 
@@ -41,17 +56,24 @@ function Panel({ tab }: { tab: ReportTab }) {
   switch (tab) {
     case "overview":
       return (
-        <div className="flex flex-col gap-2">
-          <span className="mono-label text-text-tertiary">Overall score</span>
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-[48px] font-semibold leading-[48px] tracking-[-0.04em] tabular-nums">72</span>
-            <span className="mono-data text-text-tertiary">/100</span>
-          </div>
-          <ScoreBar value={72} tone="good" />
-          <span className="text-body-sm text-muted-foreground">Strong headline. The CTA is found late: move it up.</span>
-          <div className="mt-1.5">
-            {overviewContexts.map(([n, m, s]) => (
-              <ContextRow key={n} name={n} meta={m} score={s} />
+        <div className="flex flex-col gap-3">
+          {scores.map(([label, v, tone, note]) => (
+            <div key={label} className="flex flex-col gap-1.5">
+              <div className="flex items-baseline justify-between">
+                <span className="mono-label text-text-tertiary">{label}</span>
+                <span className="text-[28px] font-semibold leading-8 tracking-[-0.03em] tabular-nums">{v}</span>
+              </div>
+              <ScoreBar value={v} tone={tone} />
+              <span className="text-body-sm text-muted-foreground">{note}</span>
+            </div>
+          ))}
+          <div className="flex flex-col pt-1">
+            <span className="mono-label pb-1 text-text-tertiary">Creative fixes</span>
+            {fixes.map(([t, sev]) => (
+              <div key={t} className="flex items-center justify-between gap-3 border-b border-border py-2 last:border-b-0">
+                <span className="text-[13px] font-medium">{t}</span>
+                <SeverityChip s={sev} />
+              </div>
             ))}
           </div>
         </div>
@@ -59,42 +81,35 @@ function Panel({ tab }: { tab: ReportTab }) {
     case "heatmap":
       return (
         <div className="flex flex-col gap-3">
-          <span className="mono-label text-text-tertiary">First 3 seconds</span>
-          {[
-            ["Product", "Seen first · 0.2s", "good"],
-            ["Headline", "Seen second · 0.4s", "good"],
-            ["CTA", "Found late · 2.1s", "bad"],
-          ].map(([el, t, tone]) => (
-            <div key={el} className="flex items-center justify-between gap-3 border-b border-border pb-2.5 last:border-b-0">
-              <span className="text-sm font-medium">{el}</span>
-              <span className={cn("mono-data", tone === "good" ? "text-good-ink" : "text-bad-ink")}>{t}</span>
+          <span className="mono-label text-text-tertiary">Share of attention</span>
+          {attention.map(([el, pct, tone]) => (
+            <div key={el} className="flex flex-col gap-1.5">
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm font-medium">{el}</span>
+                <span className={cn("mono-data", tone === "bad" ? "text-bad-ink" : "text-foreground")}>{pct}%</span>
+              </div>
+              <ScoreBar value={pct} tone={tone} />
             </div>
           ))}
-          <span className="text-body-sm text-muted-foreground">Attention lands on the product, then the headline. The CTA competes with the product and loses.</span>
+          <span className="text-body-sm text-muted-foreground">CTAs should get 25 to 35% of attention. This one gets 12%, which is why contrast is the top fix.</span>
         </div>
       )
     case "contexts":
       return (
         <div className="flex flex-col">
-          <span className="mono-label pb-1 text-text-tertiary">Score by context</span>
-          {contexts.map(([n, m, s]) => (
-            <ContextRow key={n} name={n} meta={m} score={s} />
-          ))}
-        </div>
-      )
-    case "drivers":
-      return (
-        <div className="flex flex-col gap-2">
-          <span className="mono-label pb-1 text-text-tertiary">What moves the score</span>
-          {[
-            ["Headline clarity", "+12", true],
-            ["Product focus", "+8", true],
-            ["CTA visibility", "-18", false],
-            ["Copy density", "-6", false],
-          ].map(([t, v, up]) => (
-            <div key={t as string} className="flex justify-between gap-2.5 rounded-lg border border-border px-3 py-2">
-              <span className="text-body-sm">{t}</span>
-              <span className={cn("mono-data", up ? "text-good-ink" : "text-bad-ink")}>{v}</span>
+          <div className="flex flex-wrap gap-2 pb-2">
+            <VerdictChip v="run" />
+            <span className="mono-label text-text-tertiary">4</span>
+            <VerdictChip v="fix" className="ml-2" />
+            <span className="mono-label text-text-tertiary">6</span>
+          </div>
+          {contexts.map(([n, m, v]) => (
+            <div key={n} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border py-2.5 last:border-b-0">
+              <div className="flex min-w-0 flex-col">
+                <span className="text-[13px] font-medium">{n}</span>
+                <span className="mono-label text-text-tertiary">{m}</span>
+              </div>
+              <VerdictChip v={v} />
             </div>
           ))}
         </div>
@@ -102,15 +117,11 @@ function Panel({ tab }: { tab: ReportTab }) {
     case "chat":
       return (
         <div className="flex flex-col gap-2.5">
-          <span className="max-w-[220px] self-end rounded-[12px_12px_4px_12px] bg-primary px-3 py-2 text-[13px] leading-[18px] text-primary-foreground">
-            Why is the CTA scoring 41?
-          </span>
-          <span className="max-w-[250px] self-start rounded-[12px_12px_12px_4px] border border-border px-3 py-2 text-[13px] leading-[18px]">
-            It sits below the product and is found after 2.1s. Move it under the headline and give it more contrast.
-          </span>
-          <span className="max-w-[220px] self-end rounded-[12px_12px_4px_12px] bg-primary px-3 py-2 text-[13px] leading-[18px] text-primary-foreground">
-            Will that help on billboards too?
-          </span>
+          <Bubble me>Why is the cognitive score low?</Bubble>
+          <Bubble>
+            The sub-headline asks people to process benefit claims before they know what the product is. Lead with the product, then the benefit.
+          </Bubble>
+          <Bubble me>Which context should I prioritise?</Bubble>
         </div>
       )
   }
@@ -138,7 +149,7 @@ export function ReportPreview({
         <OptmlLogo size={20} />
         <div className="flex min-w-0 flex-col gap-0.5">
           <span className="mono-label text-text-tertiary">Report · Norda-0412</span>
-          <span className="text-lg font-semibold leading-6 tracking-[-0.02em]">Norda shell, Instagram feed</span>
+          <span className="text-lg font-semibold leading-6 tracking-[-0.02em]">Norda shell · Social, brand awareness</span>
         </div>
         <span className="ml-auto hidden items-center gap-1.5 rounded-full bg-good-bg px-2.5 py-1 text-[11px] font-medium text-good-ink sm:inline-flex">
           <span className="size-1.5 rounded-full bg-good" />

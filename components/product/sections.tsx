@@ -56,7 +56,7 @@ export function Workflow() {
               <span className="annotation-tag absolute -left-[7px] -top-8">SELECT AREA</span>
             </div>
           </Step>
-          <Step n="02" title="Confirm elements and context" desc="Check the detected headline, CTA, logo and imagery, and pick where the ad will run.">
+          <Step n="02" title="Confirm elements and context" desc="Check the detected headline, CTA, logo and imagery, and pick the channel and goal.">
             <div className="flex w-[220px] flex-col gap-2.5">
               <span className="mono-label text-text-tertiary">Detected elements</span>
               <div className="flex flex-wrap gap-1.5">
@@ -83,9 +83,9 @@ export function Workflow() {
           </Step>
           <Step n="04" title="Explore insights" desc="See where it will perform, what's hurting conversion, and how to fix it.">
             <div className="flex w-[230px] flex-col gap-2">
-              <span className="max-w-[180px] self-end rounded-[12px_12px_4px_12px] bg-primary px-3 py-2 text-[12.5px] leading-[17px] text-primary-foreground">Why is the CTA scoring 41?</span>
+              <span className="max-w-[180px] self-end rounded-[12px_12px_4px_12px] bg-primary px-3 py-2 text-[12.5px] leading-[17px] text-primary-foreground">Why is the cognitive score low?</span>
               <span className="max-w-[210px] self-start rounded-[12px_12px_12px_4px] border border-border bg-background px-3 py-2 text-[12.5px] leading-[17px]">
-                It sits below the product and is found after 2.1s. Move it under the headline.
+                The sub-headline asks for too much, too early. Lead with the product, then the benefit.
               </span>
             </div>
           </Step>
@@ -187,11 +187,12 @@ export function Science() {
   )
 }
 
+// Cognitive impact score per version, as the fixes are worked through.
 const runs: [string, string, number, "good" | "warn" | "bad"][] = [
-  ["V1", "First draft", 41, "bad"],
-  ["V2", "CTA moved up", 58, "warn"],
-  ["V3", "Simpler copy", 71, "good"],
-  ["V4", "Ready to launch", 78, "good"],
+  ["V1", "First draft · 4 fixes", 41, "bad"],
+  ["V2", "CTA contrast fixed", 58, "warn"],
+  ["V3", "Clear entry point", 71, "good"],
+  ["V4", "Run it in 8 of 10", 78, "good"],
 ]
 
 export function Iteration() {

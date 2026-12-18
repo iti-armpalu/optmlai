@@ -11,7 +11,7 @@ const label = "mono-label text-text-tertiary"
 
 const agenda = [
   ["00:00", "Your ad, analyzed live", "Bring one creative. We run it through Optml while you watch."],
-  ["10:00", "What to fix, and why", "Scores, heatmap and context results, explained for your channels."],
+  ["10:00", "What to fix, and why", "Scores, fixes, heatmap and context verdicts, explained for your channels."],
   ["20:00", "Your questions", "Workflow, team setup, plans and pricing."],
 ]
 

@@ -67,10 +67,11 @@ export function Plans() {
 }
 
 const included = [
-  ["Score", "An overall score out of 100, with the reasons behind it."],
-  ["Heatmap", "Where attention lands first, and what gets missed."],
-  ["Context testing", "How the same ad performs in feed, display, video and out of home."],
-  ["AI chat", "Ask why a score is low and what to change."],
+  ["Two scores", "Visual impact and cognitive impact, each out of 100."],
+  ["Creative fixes", "Every issue ranked by severity and pinned on your ad."],
+  ["Heatmap", "Where attention lands, and what gets missed."],
+  ["Context testing", "Run it, fix first or wrong context, across 10 placements in social, e-commerce and retail."],
+  ["Ask Optml", "Ask why a score is low and what to change."],
 ]
 
 export function WhatACreditBuys() {
@@ -131,7 +132,7 @@ export function WhichPlan() {
 }
 
 const faq = [
-  ["What counts as a credit?", "1 credit is 1 full creative analysis, including scoring, heatmap, context testing and conversational AI chat."],
+  ["What counts as a credit?", "1 credit is 1 full creative analysis: both scores, ranked fixes, heatmap, context testing and AI chat."],
   ["Can I re-test the same creative?", "Yes. Each new analysis uses 1 credit."],
   ["What happens if I run out of credits?", "You can buy more credits or upgrade your plan at any time."],
   ["Do unused credits roll over?", "Credits reset monthly and do not roll over."],
