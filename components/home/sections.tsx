@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
-import { NordaAd } from "./norda-ad"
+import { ProductShot, ShotFill } from "@/components/product/screens"
 import { WaitlistForm } from "./waitlist-form"
 import { PLANS as plans } from "@/components/pricing/plans"
-import { Eyebrow, LAUNCH_NOTE, LevelMeter, LevelText, PrimaryButton, SecondaryButton, SectionTitle, SeverityChip, VerdictChip, wrap, type Verdict } from "./ui"
+import { Eyebrow, LAUNCH_NOTE, PrimaryButton, SecondaryButton, SectionTitle, wrap } from "./ui"
 
 /* ── Hero ─────────────────────────────────────────────── */
 export function Hero() {
@@ -25,23 +25,8 @@ export function Hero() {
             </p>
             <WaitlistForm source="hero" />
           </div>
-          <div className="relative min-w-0 flex-[999_1_640px] md:min-h-[440px]">
-            <NordaAd className="[--s:0.48] sm:[--s:0.8] lg:[--s:0.94]" />
-            <div className="surface-float mt-4 flex w-64 flex-col gap-3 rounded-xl p-5 md:absolute md:right-0 md:top-[210px] md:mt-0">
-              {([["Visual impact", "high"], ["Cognitive impact", "medium"]] as const).map(([label, level]) => (
-                <div key={label} className="flex flex-col gap-1.5">
-                  <div className="flex items-baseline justify-between">
-                    <span className="mono-label text-text-tertiary">{label}</span>
-                    <LevelText level={level} className="text-xl tracking-[-0.02em]" />
-                  </div>
-                  <LevelMeter level={level} />
-                </div>
-              ))}
-              <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
-                <span className="text-body-sm text-foreground">CTA contrast too low</span>
-                <SeverityChip s="high" />
-              </div>
-            </div>
+          <div className="min-w-0 flex-[999_1_640px]">
+            <ProductShot name="reportPanel" priority className="max-w-[720px] lg:ml-auto" />
           </div>
         </div>
       </div>
@@ -140,34 +125,13 @@ export function HowItWorks() {
         </div>
         <div className="flex flex-wrap gap-8">
           <Step n="Step 01" title="Capture" desc="Select any ad on any page, or upload a creative.">
-            <div className="relative">
-              <NordaAd annotations={false} className="[--s:0.34]" />
-              <div className="absolute -inset-2 rounded-lg border-[1.5px] border-dashed border-annotation" />
-              <span className="annotation-tag absolute -left-2 -top-[34px]">SELECT AREA · 700 × 400</span>
-            </div>
+            <ShotFill name="capture" />
           </Step>
           <Step n="Step 02" title="Analyze" desc="Visual and cognitive ratings, an attention heatmap and a verdict for 10 placements, in one pass.">
-            <div className="relative overflow-visible">
-              <NordaAd annotations={false} className="[--s:0.34]" />
-              <div className="absolute inset-0 overflow-hidden rounded-[6px] [--scan-distance:136px]">
-                <div className="animate-scan absolute inset-x-0 top-0 h-px bg-annotation shadow-[0_0_0_1px_rgba(255,255,255,0.8),0_0_14px_4px_rgba(255,255,255,0.7)]" />
-              </div>
-              <span className="annotation-tag absolute -bottom-[30px] left-0">ANALYZING · 10 CONTEXTS</span>
-            </div>
+            <ShotFill name="analysing" />
           </Step>
           <Step n="Step 03" title="Fix" desc="Work through the fixes, ranked by severity. Re-test until Low turns into High.">
-            <div className="flex items-end gap-7">
-              {[
-                { label: "Before", level: "low" as const, dim: true },
-                { label: "After fixes", level: "high" as const, dim: false },
-              ].map((s) => (
-                <div key={s.label} className={cn("flex w-[120px] flex-col gap-2", s.dim && "opacity-60")}>
-                  <span className="mono-label text-text-tertiary">{s.label}</span>
-                  <LevelText level={s.level} className="text-[36px] leading-[40px] tracking-[-0.035em]" />
-                  <LevelMeter level={s.level} />
-                </div>
-              ))}
-            </div>
+            <ShotFill name="fixes" fit="cover" position="top" />
           </Step>
         </div>
         <div className="flex flex-col items-start gap-3.5">
@@ -183,14 +147,6 @@ export function HowItWorks() {
 }
 
 /* ── Context testing ──────────────────────────────────── */
-const contexts: [string, string, Verdict][] = [
-  ["Social feed", "Social · Awareness · 0.5 to 2s", "run"],
-  ["Paused in feed", "Social · Consideration · 3 to 8s", "fix"],
-  ["Category grid", "E-commerce · Discovery · 0.5 to 3s", "fix"],
-  ["Product page", "E-commerce · Evaluation · 5 to 20s", "run"],
-  ["Checkout and promo displays", "Retail · Impulse · 3 to 5s", "run"],
-  ["Billboards and transit", "Retail · Proximity · 1 to 2s", "fix"],
-]
 
 export function ContextTesting() {
   return (
@@ -203,23 +159,8 @@ export function ContextTesting() {
             Now you can see where it will. Optml checks one creative against 10 placements across social, e-commerce and retail, and tells you whether to run it, fix it first, or keep it out.
           </p>
         </div>
-        <div className="flex-[1_1_520px] rounded-xl border border-border px-7 pb-4 pt-3 shadow-[0_4px_12px_rgba(24,24,27,0.08)]">
-          <div className="flex justify-between pb-1.5 pt-3.5">
-            <span className="mono-label text-text-tertiary">Example: Norda shell · 6 of 10 contexts</span>
-            <span className="mono-label text-text-tertiary">Verdict</span>
-          </div>
-          {contexts.map(([name, meta, verdict], i) => (
-            <div
-              key={name}
-              className={cn("grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-3.5", i < contexts.length - 1 && "border-b border-border")}
-            >
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-[15px] font-medium">{name}</span>
-                <span className="mono-label text-text-tertiary">{meta}</span>
-              </div>
-              <VerdictChip v={verdict} />
-            </div>
-          ))}
+        <div className="min-w-0 flex-[1_1_520px]">
+          <ProductShot name="contexts" className="max-h-[560px] [&_img]:object-top" />
         </div>
       </div>
     </section>
@@ -249,40 +190,16 @@ export function WhatYouGet() {
         </div>
         <div className="flex flex-wrap gap-6">
           <Feature title="Impact ratings" desc="Visual and cognitive impact, rated High, Medium or Low before launch.">
-            <div className="flex w-[200px] flex-col gap-3">
-              {([["Visual", "high"], ["Cognitive", "medium"]] as const).map(([n, level]) => (
-                <div key={n} className="flex flex-col gap-1.5">
-                  <div className="flex justify-between">
-                    <span className="mono-label text-muted-foreground">{n}</span>
-                    <LevelText level={level} className="text-[15px]" />
-                  </div>
-                  <LevelMeter level={level} />
-                </div>
-              ))}
-            </div>
+            <ShotFill name="ratings" />
           </Feature>
           <Feature title="Attention heatmaps" desc="See where attention lands, and what gets missed.">
-            <NordaAd annotations={false} heatmap className="[--s:0.3]" />
+            <ShotFill name="heatmap" fit="cover" position="top" />
           </Feature>
           <Feature title="Context testing" desc="Run it, fix first or wrong context, for every placement.">
-            <div className="flex w-[210px] flex-col gap-2.5">
-              {([["Social feed", "run"], ["Category grid", "fix"], ["Billboards", "fix"]] as [string, Verdict][]).map(([n, v]) => (
-                <div key={n} className="flex items-center justify-between gap-2">
-                  <span className="text-body-sm">{n}</span>
-                  <VerdictChip v={v} />
-                </div>
-              ))}
-            </div>
+            <ShotFill name="contextsSummary" />
           </Feature>
           <Feature title="Creative fixes" desc="Every issue ranked by severity and pinned on your ad.">
-            <div className="flex w-[210px] flex-col gap-2">
-              {([["CTA contrast too low", "high"], ["No clear entry point", "high"], ["Flat headline hierarchy", "medium"]] as const).map(([t, s]) => (
-                <div key={t} className="flex items-center justify-between gap-2.5 rounded-lg border border-border bg-background px-2.5 py-2">
-                  <span className="text-body-sm">{t}</span>
-                  <SeverityChip s={s} />
-                </div>
-              ))}
-            </div>
+            <ShotFill name="fixes" fit="cover" position="top" />
           </Feature>
         </div>
       </div>

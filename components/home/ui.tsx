@@ -73,25 +73,4 @@ export function LevelMeter({ level, className }: { level: Level; className?: str
   )
 }
 
-export type Verdict = "run" | "fix" | "wrong"
-const VERDICT: Record<Verdict, [string, string]> = {
-  run: ["Run it", "bg-good-bg text-good-ink"],
-  fix: ["Fix first", "bg-warn-bg text-warn-ink"],
-  wrong: ["Wrong context", "bg-bad-bg text-bad-ink"],
-}
-
-/** Context verdict, as in the product: Run it, Fix first, Wrong context. */
-export function VerdictChip({ v, className }: { v: Verdict; className?: string }) {
-  const [label, tone] = VERDICT[v]
-  return <span className={cn("mono-label inline-flex whitespace-nowrap rounded-[4px] px-2 py-0.5", tone, className)}>{label}</span>
-}
-
-const SEVERITY = { high: ["High", "bg-bad-bg text-bad-ink"], medium: ["Medium", "bg-warn-bg text-warn-ink"], low: ["Low", "bg-muted text-muted-foreground"] } as const
-
-/** Fix severity, as in the product: High, Medium, Low. */
-export function SeverityChip({ s }: { s: keyof typeof SEVERITY }) {
-  const [label, tone] = SEVERITY[s]
-  return <span className={cn("mono-label inline-flex rounded-[4px] px-2 py-0.5", tone)}>{label}</span>
-}
-
 export const LAUNCH_NOTE = "Launching soon · 3 free credits when we do"
