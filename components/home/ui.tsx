@@ -48,17 +48,50 @@ export function SecondaryButton({ href, children, dark = false, className }: { h
   )
 }
 
-export function ScoreBar({ value, tone }: { value: number; tone: "good" | "warn" | "bad" }) {
-  const fill = tone === "good" ? "bg-good" : tone === "warn" ? "bg-warn" : "bg-bad"
+export type Level = "high" | "medium" | "low"
+const LEVEL: Record<Level, [string, string, string, number]> = {
+  high: ["High", "text-good-ink", "bg-good", 3],
+  medium: ["Medium", "text-warn-ink", "bg-warn", 2],
+  low: ["Low", "text-bad-ink", "bg-bad", 1],
+}
+
+/** A rating as the product shows it: a word, never a number. */
+export function LevelText({ level, className }: { level: Level; className?: string }) {
+  const [label, ink] = LEVEL[level]
+  return <span className={cn("font-semibold", ink, className)}>{label}</span>
+}
+
+/** Three-step meter for Low / Medium / High. */
+export function LevelMeter({ level, className }: { level: Level; className?: string }) {
+  const [label, , fill, n] = LEVEL[level]
   return (
-    <div className="h-1 overflow-hidden rounded-full bg-chart-4" role="img" aria-label={`${value} out of 100`}>
-      <div className={cn("h-full rounded-full", fill)} style={{ width: `${value}%` }} />
+    <div className={cn("grid grid-cols-3 gap-1", className)} role="img" aria-label={label}>
+      {[1, 2, 3].map((i) => (
+        <span key={i} className={cn("h-1 rounded-full", i <= n ? fill : "bg-chart-4")} />
+      ))}
     </div>
   )
 }
 
-export function toneFor(score: number): "good" | "warn" | "bad" {
-  return score >= 70 ? "good" : score >= 40 ? "warn" : "bad"
+export type Verdict = "run" | "fix" | "wrong"
+const VERDICT: Record<Verdict, [string, string]> = {
+  run: ["Run it", "bg-good-bg text-good-ink"],
+  fix: ["Fix first", "bg-warn-bg text-warn-ink"],
+  wrong: ["Wrong context", "bg-bad-bg text-bad-ink"],
+}
+
+/** Context verdict, as in the product: Run it, Fix first, Wrong context. */
+export function VerdictChip({ v, className }: { v: Verdict; className?: string }) {
+  const [label, tone] = VERDICT[v]
+  return <span className={cn("mono-label inline-flex whitespace-nowrap rounded-[4px] px-2 py-0.5", tone, className)}>{label}</span>
+}
+
+const SEVERITY = { high: ["High", "bg-bad-bg text-bad-ink"], medium: ["Medium", "bg-warn-bg text-warn-ink"], low: ["Low", "bg-muted text-muted-foreground"] } as const
+
+/** Fix severity, as in the product: High, Medium, Low. */
+export function SeverityChip({ s }: { s: keyof typeof SEVERITY }) {
+  const [label, tone] = SEVERITY[s]
+  return <span className={cn("mono-label inline-flex rounded-[4px] px-2 py-0.5", tone)}>{label}</span>
 }
 
 export const LAUNCH_NOTE = "Launching soon · 3 free credits when we do"
